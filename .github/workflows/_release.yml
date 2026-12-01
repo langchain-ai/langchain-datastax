@@ -18,6 +18,11 @@ on:
         type: boolean
         default: false
         description: "Release from a non-master branch (danger!)"
+      skip-integration-tests:
+        required: false
+        type: boolean
+        default: false
+        description: "Skip integration tests in pre-release checks"
 
 permissions:
   contents: read
@@ -160,6 +165,7 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
 
       - name: Run integration tests
+        if: ${{ !inputs.skip-integration-tests }}
         env:
           ASTRA_DB_API_ENDPOINT: ${{ secrets.ASTRA_DB_API_ENDPOINT }}
           ASTRA_DB_APPLICATION_TOKEN: ${{ secrets.ASTRA_DB_APPLICATION_TOKEN }}
